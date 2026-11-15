@@ -1,0 +1,75 @@
+/* AXION assessment pages — uses the tokens from tokens.css */
+
+.axa { max-width: 860px; margin: 0 auto; padding: 24px 20px 96px; min-height: 100vh; }
+
+.axa-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 32px; }
+.axa-back { color: var(--silver); text-decoration: none; font-family: var(--font-display); letter-spacing: 3px; font-size: 14px; }
+.axa-back:hover { color: var(--cyan); }
+.axa-version { color: var(--text-muted); font-size: 12px; letter-spacing: 1px; }
+
+.axa-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  margin-bottom: 24px;
+}
+.axa-card h1 { font-family: var(--font-display); font-size: clamp(30px, 6vw, 48px); letter-spacing: 3px; margin: 8px 0 20px; outline: none; }
+.axa-card h2, .axa-section-title { font-size: clamp(22px, 4vw, 32px); letter-spacing: 2px; outline: none; }
+.axa-card p, .axa-card li { color: #cbd5e1; line-height: 1.7; }
+.axa-card strong { color: var(--white); }
+.axa-eyebrow { color: var(--cyan) !important; letter-spacing: 4px; font-size: 12px; }
+.axa-muted { color: var(--text-muted); font-size: 14px; }
+.axa-center { text-align: center; margin: 12px 0 28px; }
+.axa-section-title { text-align: center; margin-top: 40px; }
+.axa-h2-gap { margin-top: 36px; }
+.axa-notice { border-left: 3px solid var(--gold); padding-left: 16px; }
+
+.axa-list { margin: 24px 0 8px 20px; display: grid; gap: 10px; }
+
+/* Buttons reuse .primary-btn / .secondary-btn, tuned for this flow */
+.axa-btn { margin-top: 28px; padding: 16px 40px; }
+.axa-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+.axa-nav { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+/* Progress */
+.axa-progress-meta { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 13px; letter-spacing: 1px; margin-bottom: 10px; }
+.axa-progress { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 6px; overflow: hidden; }
+.axa-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.3s; }
+.axa-hint { margin-top: 20px; color: var(--text-muted) !important; font-size: 13px; text-align: center; }
+
+/* Question + options */
+.axa-question { margin: 32px 0 24px; line-height: 1.4; font-family: var(--font-body); font-weight: 500; letter-spacing: 0; font-size: clamp(20px, 3.5vw, 26px) !important; }
+.axa-options { display: grid; gap: 10px; }
+.axa-opt { position: relative; display: block; cursor: pointer; }
+.axa-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.axa-opt span { display: block; padding: 16px 20px; border: 1px solid var(--glass-border); border-radius: 14px; background: rgba(0, 0, 0, 0.35); color: var(--silver); transition: 0.2s; }
+.axa-opt:hover span { border-color: var(--cyan); }
+.axa-opt input:checked + span { border-color: var(--cyan); background: rgba(0, 234, 255, 0.12); color: var(--white); box-shadow: 0 0 24px rgba(0, 234, 255, 0.2); }
+.axa-opt input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.axa-opt-unsure span { border-style: dashed; color: var(--text-muted); }
+
+/* Results */
+.axa-bars { list-style: none; display: grid; gap: 18px; margin-top: 20px; }
+.axa-bar-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; color: var(--silver); }
+.axa-bar-track { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 8px; overflow: hidden; }
+.axa-bar-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue)); border-radius: 8px; }
+
+.axa-cards { list-style: none; display: grid; gap: 24px; }
+.axa-career h3 { font-family: var(--font-display); font-size: 22px; letter-spacing: 1px; color: var(--white); }
+.axa-career h4 { margin: 22px 0 6px; color: var(--gold); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+.axa-career ul { margin-left: 20px; display: grid; gap: 4px; }
+.axa-career-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.axa-career-head > div { flex: 1; min-width: 180px; }
+.axa-rank { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--cyan); display: grid; place-items: center; color: var(--cyan); font-family: var(--font-display); }
+.axa-chip { padding: 6px 14px; border-radius: 30px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+.axa-career ul.axa-tags { margin-left: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.axa-tags li { padding: 6px 12px; border-radius: 30px; background: rgba(0, 234, 255, 0.08); border: 1px solid rgba(0, 234, 255, 0.25); font-size: 13px; }
+
+.axa-results .axa-card ul:not(.axa-bars) { margin-left: 20px; display: grid; gap: 8px; margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .axa-card { padding: 24px 20px; }
+  .axa-nav .axa-btn { flex: 1; padding: 16px 20px; }
+}

@@ -1,0 +1,26 @@
+/* AXION AI Design Tokens — cinematic luxury (cyan + gold on void) */
+
+:root {
+  /* ---- Color ---- */
+  --void: #020204;
+  --black: #000000;
+  --space: #050816;
+  --graphite: #111827;
+  --silver: #d9e1ea;
+  --white: #ffffff;
+  --cyan: #00eaff;
+  --blue: #0077ff;
+  --violet: #6d3cff;
+  --gold: #d4af37;
+  --text-muted: #94a3b8;
+  --text-nav: #cbd5e1;
+
+  /* ---- Glass / effects ---- */
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glow: 0 0 60px rgba(0, 234, 255, 0.35);
+
+  /* ---- Typography ---- */
+  --font-display: "Cinzel", serif;
+  --font-body: "Inter", sans-serif;
+}
