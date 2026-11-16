@@ -1,11 +1,13 @@
-import OpenConsoleButton from "@/components/global/OpenConsoleButton";
+import Link from "next/link";
 
 export default function CTA() {
   return (
     <section className="cta" id="cta">
       <h2>YOUR FUTURE STARTS NOW</h2>
-      <p>Let artificial intelligence reveal your hidden potential.</p>
-      <OpenConsoleButton className="primary-btn">ACTIVATE AXION</OpenConsoleButton>
+      <p>Three minutes. No account. A shortlist of paths worth exploring.</p>
+      <Link href="/assessment" className="primary-btn">
+        TAKE THE ASSESSMENT
+      </Link>
     </section>
   );
 }

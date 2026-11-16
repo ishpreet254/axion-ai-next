@@ -12,6 +12,14 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("nav-open", open);
@@ -34,7 +42,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="navbar">
+    <header className={`navbar${scrolled || open ? " scrolled" : ""}`}>
       <div className="logo">
         <span>✦</span> AXION AI
       </div>

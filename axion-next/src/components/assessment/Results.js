@@ -74,7 +74,7 @@ export default function Results({ answers, onRetake, headingRef }) {
           {[...result.dims]
             .sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
             .map((d) => (
-              <Bar key={d.key} {...d} />
+              <Bar key={d.key} label={d.label} score={d.score} avg={d.avg} n={d.n} total={d.total} />
             ))}
         </ul>
         <h2 className="axa-h2-gap">Topics that interest you</h2>
@@ -82,7 +82,7 @@ export default function Results({ answers, onRetake, headingRef }) {
           {[...result.interests]
             .sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
             .map((i) => (
-              <Bar key={i.key} {...i} />
+              <Bar key={i.key} label={i.label} score={i.score} avg={i.avg} n={i.n} total={i.total} />
             ))}
         </ul>
       </section>

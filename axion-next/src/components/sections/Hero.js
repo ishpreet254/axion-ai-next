@@ -1,37 +1,33 @@
+import Link from "next/link";
 import OpenConsoleButton from "@/components/global/OpenConsoleButton";
+import HeroOrbit from "./HeroOrbit";
 
 export default function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-content">
-        <p className="eyebrow">✦ ARTIFICIAL INTELLIGENCE CAREER SYSTEM</p>
-
-        <h1>
-          DISCOVER <span>YOUR FUTURE</span> WITH AI
-        </h1>
-
-        <p className="hero-description">
-          AXION AI analyzes your personality, skills, interests and ambitions to create a
-          personalized career intelligence roadmap.
+        <p className="eyebrow reveal" style={{ "--d": "0.1s" }}>
+          ✦ AI CAREER EXPLORATION
         </p>
 
-        <div className="hero-buttons">
-          <a href="#features" className="primary-btn">
-            BEGIN JOURNEY
-          </a>
+        <h1 className="reveal" style={{ "--d": "0.25s" }}>
+          DISCOVER YOUR FUTURE WITH AI
+        </h1>
+
+        <p className="hero-description reveal" style={{ "--d": "0.45s" }}>
+          Explore your interests, compare career paths and plan practical next steps, with the
+          reasons behind every suggestion.
+        </p>
+
+        <div className="hero-buttons reveal" style={{ "--d": "0.6s" }}>
+          <Link href="/assessment" className="primary-btn">
+            TAKE THE ASSESSMENT
+          </Link>
           <OpenConsoleButton className="secondary-btn">TALK WITH AI</OpenConsoleButton>
         </div>
       </div>
 
-      {/* Holographic AI core */}
-      <div className="hologram" id="ai-hologram" aria-hidden="true">
-        <div className="ai-core" id="ai-core">
-          <div className="core-text">AI</div>
-        </div>
-        <div className="holo-ring ring-one" />
-        <div className="holo-ring ring-two" />
-        <div className="holo-ring ring-three" />
-      </div>
+      <HeroOrbit />
     </section>
   );
 }

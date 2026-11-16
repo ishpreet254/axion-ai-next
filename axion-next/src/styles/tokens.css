@@ -15,12 +15,14 @@
   --text-muted: #94a3b8;
   --text-nav: #cbd5e1;
 
-  /* ---- Glass / effects ---- */
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glow: 0 0 60px rgba(0, 234, 255, 0.35);
+  /* ---- Glass / lines / effects ---- */
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.1);
+  --glow: 0 0 60px rgba(0, 234, 255, 0.3);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* ---- Typography ---- */
-  --font-display: "Cinzel", serif;
-  --font-body: "Inter", sans-serif;
+  /* ---- Typography (self-hosted via @fontsource-variable) ---- */
+  --font-display: "Cinzel Variable", "Cinzel", Georgia, serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }

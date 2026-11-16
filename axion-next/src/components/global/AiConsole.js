@@ -113,6 +113,7 @@ export function AiConsoleProvider({ children }) {
           </button>
 
           <h2 id="console-title">AXION AI CORE</h2>
+          <p className="console-note">Demo mode: replies are pre-written, not live AI.</p>
 
           <input
             ref={inputRef}
