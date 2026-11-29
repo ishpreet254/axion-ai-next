@@ -73,3 +73,9 @@
   .axa-card { padding: 24px 20px; }
   .axa-nav .axa-btn { flex: 1; padding: 16px 20px; }
 }
+
+.axa-sources { list-style: none; margin-left: 0 !important; display: grid; gap: 10px; }
+.axa-sources li { display: grid; gap: 2px; }
+.axa-sources a { color: var(--cyan); text-underline-offset: 3px; }
+.axa-sources a:hover { color: var(--white); }
+.axa-draft { margin-top: 10px; font-style: italic; }

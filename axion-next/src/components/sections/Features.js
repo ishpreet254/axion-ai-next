@@ -36,7 +36,7 @@ const FEATURES = [
   {
     title: "Skill gaps",
     copy: "See what each path asks for and where to start building.",
-    live: false,
+    live: true,
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M5 20v-8M12 20V5M19 20v-5M3 20h18" />
@@ -46,7 +46,7 @@ const FEATURES = [
   {
     title: "Practical missions",
     copy: "Learn by making real things, and keep the evidence of what you built.",
-    live: false,
+    live: true,
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />

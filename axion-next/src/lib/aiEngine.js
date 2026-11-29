@@ -1,11 +1,11 @@
-// Demo "AI" for the AXION console — keyword-based responses.
-// Replace respond() with a call to your own backend / LLM API for production.
+// Demo "AI" for the AXION console — keyword-based, pre-written responses.
+// Used only as a fallback when the live mentor (/api/mentor) is not configured or unavailable.
 
 const KNOWLEDGE = [
   {
     keys: ["ai", "machine learning", "ml", "artificial"],
     answer:
-      "AI Engineer path: Python, linear algebra and statistics, then ML frameworks (PyTorch / TensorFlow), then deploy 2-3 real projects. Target: 9-12 months of focused work.",
+      "AI Engineer path: Python, linear algebra and statistics, then ML frameworks (PyTorch / TensorFlow), then deploy 2-3 real projects.",
   },
   {
     keys: ["data", "analyst", "scientist"],
@@ -20,12 +20,12 @@ const KNOWLEDGE = [
   {
     keys: ["cyber", "security", "hack"],
     answer:
-      "Cyber Security path: networking fundamentals, Linux, security basics (Security+), then practise on legal labs (TryHackMe, Hack The Box).",
+      "Cyber Security path: networking fundamentals, Linux, security basics, then practise only in labs you are allowed to use.",
   },
   {
     keys: ["research", "phd", "masters", "study"],
     answer:
-      "Research path: strong fundamentals, read one paper a week, reproduce results, contribute to a lab or open-source project, then apply to MS/PhD programmes.",
+      "Research path: strong fundamentals, read one paper a week, reproduce results, contribute to a lab or open-source project, then look at the study routes in your region.",
   },
   {
     keys: ["skill", "learn", "roadmap", "start"],
@@ -44,7 +44,7 @@ const KNOWLEDGE = [
 ];
 
 const FALLBACK =
-  "Tell me more: what do you enjoy, which subjects are you strongest in, and where do you want to be in five years? I will map a path.";
+  "Tell me more: what do you enjoy, which subjects are you strongest in, and where do you want to be in five years?";
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

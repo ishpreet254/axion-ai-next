@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { QUESTIONS } from "@/data/assessment";
 import { analyse, countAnswered, MIN_ANSWERS } from "@/lib/scoring";
+import SourceList from "./SourceList";
 
 function Bar({ label, score, avg, n, total }) {
   return (
@@ -145,6 +146,12 @@ export default function Results({ answers, onRetake, headingRef }) {
                   <li>You gave too few answers about: {missing.join(", ").toLowerCase()}.</li>
                 )}
               </ul>
+
+              <SourceList careerId={career.id} />
+
+              <Link href={`/plan/${career.id}`} className="secondary-btn axa-btn">
+                BUILD A LEARNING PLAN
+              </Link>
             </li>
           ))}
         </ol>

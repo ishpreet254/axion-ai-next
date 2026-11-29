@@ -475,7 +475,7 @@ h2 {
 }
 #run-prompt-btn:hover { background: var(--cyan); box-shadow: var(--glow); }
 
-#ai-output { margin-top: 24px; min-height: 60px; color: var(--cyan); font-size: 15px; line-height: 1.65; text-align: left; }
+#ai-output { margin-top: 24px; min-height: 60px; max-height: 40vh; overflow-y: auto; white-space: pre-wrap; color: var(--cyan); font-size: 15px; line-height: 1.65; text-align: left; }
 
 /* ===== FOOTER ===== */
 footer {

@@ -18,6 +18,8 @@ export function AiConsoleProvider({ children }) {
   const [open, setOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [output, setOutput] = useState("System Ready...");
+  const [mode, setMode] = useState(null); // null | "live" | "demo"
+  const abortRef = useRef(null);
 
   const inputRef = useRef(null);
   const lastFocusRef = useRef(null);
@@ -35,6 +37,8 @@ export function AiConsoleProvider({ children }) {
   }, []);
 
   const closeConsole = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
     stopTimers();
     setOpen(false);
     lastFocusRef.current?.focus?.();
@@ -63,7 +67,7 @@ export function AiConsoleProvider({ children }) {
 
   useEffect(() => stopTimers, [stopTimers]);
 
-  function execute() {
+  async function execute() {
     const question = prompt.trim();
     if (!question) {
       setOutput("Please enter a question for AXION.");
@@ -72,25 +76,55 @@ export function AiConsoleProvider({ children }) {
     }
 
     stopTimers();
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 25000);
+
     setOutput("Analyzing...");
+    setMode(null);
+
+    // Ask the server-side mentor. If it is not configured or unavailable,
+    // fall back to the pre-written demo answers and say so.
+    let answer = null;
+    let nextMode = "demo";
+    try {
+      const res = await fetch("/api/mentor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question }),
+        signal: controller.signal,
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && typeof data?.reply === "string") {
+        answer = data.reply;
+        nextMode = data.mode === "live" ? "live" : "demo";
+      } else if (res.status === 400 || res.status === 429) {
+        answer = data?.error ?? "Please try again.";
+      }
+    } catch {
+      /* network error or timeout: use the demo fallback below */
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    if (abortRef.current !== controller) return; // closed or superseded
+    abortRef.current = null;
+    if (answer === null) answer = respond(question);
+    setMode(nextMode);
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    thinkRef.current = setTimeout(
-      () => {
-        const answer = respond(question);
-        if (reduceMotion) {
-          setOutput(answer);
-          return;
-        }
-        let i = 0;
-        typerRef.current = setInterval(() => {
-          i += 1;
-          setOutput(answer.slice(0, i));
-          if (i >= answer.length) clearInterval(typerRef.current);
-        }, 18);
-      },
-      reduceMotion ? 0 : 600,
-    );
+    if (reduceMotion) {
+      setOutput(answer);
+      return;
+    }
+    const step = Math.max(1, Math.ceil(answer.length / 160));
+    let i = 0;
+    typerRef.current = setInterval(() => {
+      i += step;
+      setOutput(answer.slice(0, i));
+      if (i >= answer.length) clearInterval(typerRef.current);
+    }, 18);
   }
 
   return (
@@ -113,7 +147,13 @@ export function AiConsoleProvider({ children }) {
           </button>
 
           <h2 id="console-title">AXION AI CORE</h2>
-          <p className="console-note">Demo mode: replies are pre-written, not live AI.</p>
+          <p className="console-note">
+            {mode === "live"
+              ? "AI-generated. It can make mistakes, so check important facts."
+              : mode === "demo"
+                ? "Demo mode: this reply is pre-written, not live AI."
+                : "AXION can make mistakes. Check important choices with a teacher or counsellor."}
+          </p>
 
           <input
             ref={inputRef}
