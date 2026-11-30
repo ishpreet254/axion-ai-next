@@ -25,6 +25,7 @@ export default function SourceList({ careerId }) {
                   {s.publisher} · {s.geography} · accessed {s.accessedAt}
                   {match === "closest" ? " · closest official occupation, not an exact match" : ""}
                 </span>
+                {match === "closest" && <span className="axa-muted">{s.limitations}</span>}
               </li>
             );
           })}

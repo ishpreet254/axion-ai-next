@@ -1,3 +1,5 @@
+import { DISTRESS_REPLY, looksLikeDistress } from "@/lib/mentor/safety";
+
 // Demo "AI" for the AXION console — keyword-based, pre-written responses.
 // Used only as a fallback when the live mentor (/api/mentor) is not configured or unavailable.
 
@@ -49,6 +51,7 @@ const FALLBACK =
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export function respond(question) {
+  if (looksLikeDistress(question)) return DISTRESS_REPLY;
   const text = question.toLowerCase();
   for (const entry of KNOWLEDGE) {
     for (const key of entry.keys) {

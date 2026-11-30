@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { HOURS_OPTIONS, RUBRIC, TARGET_LEVEL, buildPlan } from "@/lib/plan";
 import SourceList from "@/components/assessment/SourceList";
+import { getSupabase } from "@/lib/supabase/browser";
+import { useSession } from "@/lib/useSession";
 
 // Progress is saved only in this browser (localStorage). Nothing is sent anywhere.
 const STORAGE_KEY = "axion.plan.v1";
@@ -63,9 +65,76 @@ function PlanView({ career, mission, initial }) {
   const [done, setDone] = useState(initial?.done ?? {});
   const [notes, setNotes] = useState(initial?.notes ?? {});
 
+  const session = useSession();
+  const userId = session?.user?.id;
+  const [pulledFor, setPulledFor] = useState(null); // user id whose cloud copy has been checked
+
+  const print = (v) => JSON.stringify({ ratings: v.ratings, hours: v.hours, built: v.built, done: v.done, notes: v.notes });
+  const lastPrint = useRef(print({ ratings, hours, built, done, notes }));
+  const updatedAt = useRef(initial?.updatedAt ?? "");
+
+  // Save on this device whenever something really changes.
   useEffect(() => {
-    writeSaved(career.id, { ratings, hours, built, done, notes });
+    const current = print({ ratings, hours, built, done, notes });
+    if (current === lastPrint.current) return;
+    lastPrint.current = current;
+    updatedAt.current = new Date().toISOString();
+    writeSaved(career.id, { ratings, hours, built, done, notes, updatedAt: updatedAt.current });
   }, [career.id, ratings, hours, built, done, notes]);
+
+  // Signed in: first pull a newer cloud copy (if any) ...
+  useEffect(() => {
+    if (!userId) return undefined;
+    let active = true;
+    getSupabase()
+      .from("plans")
+      .select("data,updated_at")
+      .eq("career_id", career.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!active) return;
+        const remote = data?.data;
+        const remoteNewer = remote && typeof remote === "object" && Date.parse(data.updated_at) > Date.parse(updatedAt.current || 0);
+        if (remoteNewer) {
+          const next = {
+            ratings: remote.ratings && typeof remote.ratings === "object" ? remote.ratings : {},
+            hours: HOURS_OPTIONS.includes(remote.hours) ? remote.hours : 4,
+            built: Boolean(remote.built),
+            done: remote.done && typeof remote.done === "object" ? remote.done : {},
+            notes: remote.notes && typeof remote.notes === "object" ? remote.notes : {},
+          };
+          lastPrint.current = print(next);
+          updatedAt.current = data.updated_at;
+          writeSaved(career.id, { ...next, updatedAt: data.updated_at });
+          setRatings(next.ratings);
+          setHours(next.hours);
+          setBuilt(next.built);
+          setDone(next.done);
+          setNotes(next.notes);
+        }
+        setPulledFor(userId);
+      });
+    return () => {
+      active = false;
+    };
+  }, [userId, career.id]);
+
+  // ... then push changes (debounced). Never pushes before the pull has finished.
+  useEffect(() => {
+    if (!userId || pulledFor !== userId || !updatedAt.current) return undefined;
+    const timer = setTimeout(() => {
+      getSupabase()
+        .from("plans")
+        .upsert({
+          user_id: userId,
+          career_id: career.id,
+          data: { ratings, hours, built, done, notes },
+          updated_at: updatedAt.current,
+        })
+        .then(() => {});
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [userId, pulledFor, career.id, ratings, hours, built, done, notes]);
 
   const allRated = career.skills.every((_, i) => ratings[i]);
   const plan = useMemo(

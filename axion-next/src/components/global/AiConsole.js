@@ -152,7 +152,7 @@ export function AiConsoleProvider({ children }) {
               ? "AI-generated. It can make mistakes, so check important facts."
               : mode === "demo"
                 ? "Demo mode: this reply is pre-written, not live AI."
-                : "AXION can make mistakes. Check important choices with a teacher or counsellor."}
+                : "AXION can make mistakes. Check important choices with a teacher or counsellor. Please don't share personal details."}
           </p>
 
           <input

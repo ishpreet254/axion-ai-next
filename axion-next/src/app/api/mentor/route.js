@@ -4,6 +4,7 @@ import { respond } from "@/lib/aiEngine";
 import { buildSystemPrompt } from "@/lib/mentor/grounding";
 import { generate, isConfigured, isFlagged, ProviderError } from "@/lib/mentor/provider";
 import { allow } from "@/lib/mentor/rateLimit";
+import { DISTRESS_REPLY, looksLikeDistress } from "@/lib/mentor/safety";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -62,6 +63,11 @@ export async function POST(request) {
   }
 
   const { message, history, careerId } = parsed;
+
+  // Safety first: caring, local-resource answer, no AI call, works with or without a provider.
+  if (looksLikeDistress(message)) {
+    return json({ mode: isConfigured() ? "live" : "demo", safety: true, reply: DISTRESS_REPLY });
+  }
 
   // No key configured: honest demo mode (pre-written answers).
   if (!isConfigured()) {

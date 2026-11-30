@@ -17,6 +17,8 @@ export default function Footer() {
           <a href="#features">Features</a>
           <a href="#mentor">AI Mentor</a>
           <a href="#roadmap">Future path</a>
+          <Link href="/account">Account</Link>
+          <Link href="/privacy">Privacy</Link>
         </nav>
       </div>
       <p className="footer-copy">© 2026 AXION AI. All rights reserved.</p>
